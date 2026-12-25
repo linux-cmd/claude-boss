@@ -10,21 +10,38 @@ A portable CLI for choosing Claude Code defaults and loading task-specific guida
 
 The [free, portable CLAUDE BOSS Workflow skill](agensi/claude-boss-workflow/SKILL.md) is available to read and use from this repository. It provides model-profile recommendations, focused skill/tool selection and evidence-based verification guidance. It is **instruction-only**; the CLI is a separate optional installation.
 
-**Agensi status:** [CLAUDE BOSS Workflow](https://agensi.io/skills/claude-boss-workflow) is live as a free instruction-only skill. The [GitHub skill package](agensi/claude-boss-workflow/SKILL.md) is also available.
+**Marketplace:** See the [Agensi listing](https://agensi.io/skills/claude-boss-workflow) for current availability. The [GitHub skill package](agensi/claude-boss-workflow/SKILL.md) is free and instruction-only.
 
 Try the [v1.0 release](https://github.com/linux-cmd/claude-boss/releases/tag/v1.0.0) and share feedback in the [launch discussion](https://github.com/linux-cmd/claude-boss/discussions/11).
 
-> **Up to 80% less Claude Pro usage in the creator’s own workflow**, reported by Abhijay Panwar. Results vary by task, model, and configuration.
+> Usage savings are not guaranteed. Use the comparison commands below to measure observed tokens on equivalent tasks; they do not measure subscription quota.
 
 ## Install on Windows or Linux
 
-    npm install -g https://github.com/linux-cmd/claude-boss/releases/download/v1.0.0/claude-boss-1.0.0.tgz
-    claude-boss setup balanced
-    claude-boss status
+Read the setup and restore steps below before applying a profile. The free Workflow skill does not require this install.
 
-Restart Claude Code after setup. Use economy for routine edits, balanced for daily work, or quality for harder work. Try a profile for one session with `claude-boss run quality`. Restore managed settings with `claude-boss restore`.
+```sh
+node --version
+claude --version
+npm install -g https://github.com/linux-cmd/claude-boss/releases/download/v1.0.0/claude-boss-1.0.0.tgz
+claude-boss status
+```
 
-Setup updates model and effort and installs a lightweight routing skill. Project or managed settings may override the defaults. The CLI preserves your billing setup and uses your existing Claude Code installation. Its router works with skills you already have.
+### Try it before changing your defaults
+
+`claude-boss run balanced` launches Claude Code with session-only model and effort flags. It can use Claude usage normally once you work in that session. If you enabled optional plugin staging, leave it disabled for a first trial or run without a prompt argument.
+
+### Apply a profile with a backup
+
+1. Close Claude Code. Confirm the config directory is `CLAUDE_CONFIG_DIR` if set, or `.claude` in your home folder otherwise.
+2. Keep a private backup of the existing `settings.json` and `CLAUDE.md` if present. Never commit or share a backup. If `claude-boss-router` already exists under `skills`, do not overwrite it.
+3. Run `claude-boss setup balanced` and `claude-boss status`, then restart Claude Code. BOSS sets model/effort defaults and adds a local routing skill, hook, and instruction block. Project or managed policy may override the defaults.
+
+Economy is for routine work, Balanced for most tasks, and Quality for harder problems. CLAUDE BOSS does not change your subscription or account.
+
+### Undo the managed changes
+
+Close Claude Code, run `claude-boss restore`, and check `claude-boss status` before reopening. Restore removes its managed hook and router, and reverts model/effort only if they still match BOSS's last applied values. It is not a full config rollback: it leaves the runtime folder and does not uninstall plugins. Check the setup guide if you need to recover from a partial setup or remove the optional CLI.
 
 ## Optimize with Codex
 

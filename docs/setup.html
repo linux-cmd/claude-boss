@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try, back up, apply, and undo CLAUDE BOSS settings on Windows or Linux.">
+  <meta property="og:title" content="Setup &amp; Restore | CLAUDE BOSS">
+  <meta property="og:site_name" content="CLAUDE BOSS">
+  <title>Setup &amp; Restore | CLAUDE BOSS</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+  <a class="brand" href="./" aria-label="CLAUDE BOSS home">
+    <img src="./favicon.svg" width="40" height="40" alt="" aria-hidden="true">
+    <span class="brand-word">CLAUDE <strong>BOSS</strong></span>
+  </a>
+  <nav class="main-nav" aria-label="Primary navigation">
+    <a href="./#install">Install</a>
+    <a href="./changelog.html">Changelog</a>
+    <a href="./about.html">About</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="section" aria-labelledby="guide-title"><div class="shell">
+    <div class="eyebrow">Windows and Linux</div>
+    <h1 id="guide-title">Setup and restore</h1>
+    <p class="section-description">Try a session profile first. Back up your config before setting a default.</p>
+    <p>Only want the workflow guidance? Read the <a href="https://github.com/linux-cmd/claude-boss/tree/main/agensi/claude-boss-workflow">free instruction-only skill</a>. It does not install the CLI, add hooks, or change your Claude configuration.</p>
+  </div></section>
+  <section class="section" aria-labelledby="try-title"><div class="shell use-section">
+    <div><h2 id="try-title">1. Install and try a session</h2>
+      <p>Check that Node.js is 20 or newer and the native Claude Code CLI is on PATH. Install from the <a href="https://github.com/linux-cmd/claude-boss/releases/tag/v1.0.0">v1.0.0 release</a>.</p>
+      <p><code>status</code> inspects the BOSS-managed profile. <code>run balanced</code> opens a session with model and effort flags but does not apply persistent BOSS defaults. Actual Claude requests count toward your normal usage.</p>
+      <p>If you enabled optional plugin staging, start without a prompt argument for this trial.</p>
+    </div>
+    <div class="command-box"><div class="command-box-title"><span>Terminal</span> TRY</div>
+      <pre>node --version
+claude --version
+npm install -g https://github.com/linux-cmd/claude-boss/releases/download/v1.0.0/claude-boss-1.0.0.tgz
+claude-boss status
+claude-boss run balanced</pre>
+    </div>
+  </div></section>
+  <section class="section" aria-labelledby="backup-title"><div class="shell use-section">
+    <div><h2 id="backup-title">2. Back up, then apply</h2>
+      <ol>
+        <li>Close Claude Code. Locate the folder named by <code>CLAUDE_CONFIG_DIR</code>, or the <code>.claude</code> folder in your home directory if unset.</li>
+        <li>Copy any existing <code>settings.json</code> and <code>CLAUDE.md</code> to a private backup outside the project. Do not upload them. If you installed BOSS before, keep the existing private state file as well.</li>
+        <li>Check <code>skills/claude-boss-router</code>. If it contains a custom skill, do not overwrite it; leave setup stopped until you resolve that conflict.</li>
+        <li>Apply a profile and check the reported model, effort, router, and managed status, then reopen Claude Code.</li>
+      </ol>
+      <p>Setup writes user-level model and effort defaults, one prompt hook, a routing skill and a marked instruction block. Project or managed policy can override those defaults.</p>
+    </div>
+    <div class="command-box"><div class="command-box-title"><span>Terminal</span> APPLY</div>
+      <pre>claude-boss setup balanced
+claude-boss status</pre>
+    </div>
+  </div></section>
+  <section class="section" aria-labelledby="restore-title"><div class="shell use-section">
+    <div><h2 id="restore-title">3. Restore before uninstalling</h2>
+      <p>Close Claude Code and run <code>restore</code>. It removes its own hook, skill and instruction block if still recognizable. Model and effort revert only when the current values match what BOSS last applied. Other changes you made stay in place.</p>
+      <p>This is not a full backup restore. BOSS leaves its runtime directory and does not remove staged plugins. Use Claude Code's plugin manager for plugins you no longer want.</p>
+      <p>If a setup was interrupted, use <code>status</code> and inspect the backed-up files. If the managed restore fails, compare the backups with the current config and recover only the affected settings; do not replace unrelated later changes. Do not uninstall the CLI until you finish the restore.</p>
+    </div>
+    <div class="command-box"><div class="command-box-title"><span>Terminal</span> UNDO</div>
+      <pre>claude-boss restore
+claude-boss status
+# Optional: remove the CLI
+npm uninstall -g claude-boss</pre>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner">
+  <span class="footer-brand">CLAUDE BOSS</span>
+  <span>Built by <strong>Abhijay Panwar</strong></span>
+  <span><a href="https://github.com/linux-cmd/claude-boss">Source code</a> · Not affiliated with Anthropic</span>
+</div></footer>
+</body>
+</html>
