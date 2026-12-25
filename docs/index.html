@@ -25,6 +25,7 @@
   <nav class="main-nav" aria-label="Primary navigation">
     <a href="./#capabilities">Features</a>
     <a href="./#profiles">Profiles</a>
+    <a href="./setup.html">Setup &amp; restore</a>
     <a href="./changelog.html">Changelog</a>
     <a href="./about.html">About</a>
     <a class="nav-github" href="https://github.com/linux-cmd/claude-boss" rel="noopener noreferrer">GitHub ↗</a>
@@ -43,7 +44,7 @@
           <a class="btn btn-primary" href="#install">Install CLI <span aria-hidden="true">↗</span></a>
           <a class="btn" href="https://github.com/linux-cmd/claude-boss" rel="noopener noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="small"><strong>Up to 80% less Claude Pro usage</strong> in creator Abhijay Panwar’s own workflow. Creator-reported result. Your results may vary.</p>
+        <p class="small">Compare observed tokens on matched tasks. Claude BOSS does not measure Claude Pro quota or guarantee savings.</p>
         <div class="hero-meta"><span>Node.js 20+</span><span>Windows &amp; Linux</span><span>v1.0.0</span></div>
       </div>
       <div class="terminal" aria-label="Example Claude BOSS commands">
@@ -100,8 +101,8 @@
   <section class="section" id="install" aria-labelledby="install-heading">
     <div class="shell install-section">
       <div><div class="eyebrow">Get started</div><h2 id="install-heading">Install in your terminal.</h2>
-      <p>Requires Node.js 20+ and the native Claude Code CLI. Install the published package, choose a profile, then restart Claude Code.</p>
-      <p class="small">See the <a href="https://github.com/linux-cmd/claude-boss/releases/tag/v1.0.0" rel="noopener noreferrer">v1.0.0 release</a> for package details.</p></div>
+      <p>Requires Node.js 20+ and the native Claude Code CLI. Install the published package first. Back up your config before applying a profile.</p>
+      <p class="small">Read the <a href="./setup.html">setup and restore guide</a> first. See the <a href="https://github.com/linux-cmd/claude-boss/releases/tag/v1.0.0" rel="noopener noreferrer">v1.0.0 release</a> for package details.</p></div>
       <div class="command-box"><div class="command-box-title"><span>Setup</span> WINDOWS / LINUX</div>
         <pre>npm install -g https://github.com/linux-cmd/claude-boss/releases/download/v1.0.0/claude-boss-1.0.0.tgz
 
@@ -117,14 +118,14 @@ claude-boss compare baseline.jsonl candidate.jsonl</pre></section><section class
       <div class="eyebrow">Free workflow skill</div>
       <h2 id="free-skill-heading">Try the workflow without the CLI.</h2>
       <p>A portable SKILL.md with model-profile guidance, focused task routing and a verification checklist. Built by Abhijay Panwar.</p>
-      <p class="small">Available now as a free GitHub skill. Agensi security scan passed; Marketplace review pending.</p>
+      <p class="small">The instruction-only skill is available free on GitHub. The CLI is optional.</p>
     </div>
     <div class="command-box">
       <div class="command-box-title"><span>CLAUDE BOSS Workflow</span> FREE · $0</div>
       <div style="padding: 22px;">
         <p style="color:var(--muted);margin-top:0;">No additional tools required to read and use the instructions. The separate CLI is optional.</p>
         <a class="btn btn-primary" href="https://github.com/linux-cmd/claude-boss/tree/main/agensi/claude-boss-workflow" rel="noopener noreferrer">View free skill on GitHub <span aria-hidden="true">↗</span></a>
-        <p class="small" style="margin:16px 0 0;"><a href="https://agensi.io/skills/claude-boss-workflow" rel="noopener noreferrer">Agensi listing (pending review)</a></p>
+        <p class="small" style="margin:16px 0 0;"><a href="https://agensi.io/skills/claude-boss-workflow" rel="noopener noreferrer">View Agensi listing</a></p>
       </div>
     </div>
   </div>

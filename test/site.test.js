@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
-const htmlFiles = ['docs/index.html', 'docs/about.html', 'docs/changelog.html'];
+const htmlFiles = ['docs/index.html', 'docs/about.html', 'docs/changelog.html', 'docs/setup.html'];
 const pkg = JSON.parse(read('package.json'));
 
 test('Vercel serves only the static docs directory', () => {
@@ -71,6 +71,7 @@ test('tab titles prioritize the product and clearly identify each page', () => {
     'docs/index.html': 'CLAUDE BOSS | Claude Code Toolkit',
     'docs/about.html': 'About | CLAUDE BOSS',
     'docs/changelog.html': 'Changelog | CLAUDE BOSS',
+    'docs/setup.html': 'Setup &amp; Restore | CLAUDE BOSS',
   };
   for (const [file, title] of Object.entries(expected)) {
     const html = read(file);
@@ -90,13 +91,24 @@ test('free skill package has a standalone entrypoint and truthful marketplace st
   assert.match(skill, /^---\r?\nname: claude-boss-workflow\r?\n/m);
   assert.match(skill, /instruction-only/i);
   assert.match(listing, /FREE \(\$0\)/);
-  assert.match(listing, /PENDING REVIEW/);
   assert.match(homepage, /id="free-skill"/);
-  assert.match(homepage, /Marketplace review pending/);
-  assert.match(readme, /Agensi status/);
-  assert.match(readme, /is live as a free instruction-only skill/);
+  assert.match(homepage, /instruction-only skill is available free on GitHub/);
+  assert.doesNotMatch(homepage, /pending review|up to 80%/i);
+  assert.match(readme, /for current availability/);
+  assert.match(readme, /is free and instruction-only/);
   assert.ok(homepage.includes('https://agensi.io/skills/claude-boss-workflow'));
   for (const reference of ['cli.md', 'verification.md']) {
     assert.ok(fs.existsSync(path.join(root, 'agensi/claude-boss-workflow/references', reference)));
   }
+});
+
+test('setup guide is linked and keeps the backup and restore steps explicit', () => {
+  const homepage = read('docs/index.html');
+  const setup = read('docs/setup.html');
+  assert.ok(homepage.includes('href="./setup.html"'));
+  for (const item of ['CLAUDE_CONFIG_DIR', 'settings.json', 'CLAUDE.md', 'claude-boss setup balanced', 'claude-boss restore', 'claude-boss status']) {
+    assert.ok(setup.includes(item), `missing setup guidance: ${item}`);
+  }
+  assert.match(setup, /Do not uninstall the CLI until you finish the restore/);
+  assert.match(setup, /does not remove staged plugins/);
 });
